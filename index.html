@@ -2,20 +2,24 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Camera ta de Crăciun</title>
-<meta name="theme-color" content="#ffe6ea">
+<meta name="theme-color" content="#ffdbe5">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=31">
+<link rel="icon" href="favicon.svg?v=41" type="image/svg+xml">
+<link rel="preload" href="fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=41">
 </head>
 <body>
+<div class="hills" aria-hidden="true"></div>
 <div id="snow" aria-hidden="true"></div>
 <div id="intro" hidden>
+<div class="hills" aria-hidden="true"></div>
 <p class="say" id="hello">Pentru tine</p>
 <div id="env">
-<svg viewBox="0 0 300 200" aria-hidden="true"><g stroke="#5b2a41" stroke-width="2.6" stroke-linejoin="round"><path d="M18 2H282Q298 2 298 18V182Q298 198 282 198H18Q2 198 2 182V18Q2 2 18 2Z" fill="#ff9db5"/><g id="sheetin"><path d="M22 14H278V180H22Z" fill="#fff"/><path d="M46 44H210M46 62H240M46 80H180" stroke="#f3b9c6"/></g><path d="M3 12 122 108Q150 128 178 108L297 12Q298 14 298 18V182Q298 198 282 198H18Q2 198 2 182V18Q2 14 3 12Z" fill="#ffc3d0"/><path d="M7 193 122 104M293 193 178 104" fill="none"/><path id="flap" d="M18 2H282Q300 4 292 16L168 116Q150 130 132 116L8 16Q0 4 18 2Z" fill="#ffd9e0"/></g></svg>
-<button id="seal" aria-label="Deschide plicul"><svg viewBox="0 0 84 84"><path d="M42 3C54 1 60 9 68 14 78 20 82 30 80 42 83 54 74 62 68 70 60 79 52 81 42 80 31 83 23 77 15 70 6 63 3 54 4 42 1 31 8 21 15 14 23 7 32 1 42 3Z" fill="#e5446d" stroke="#5b2a41" stroke-width="1.6"/><circle cx="42" cy="42" r="28" fill="#d2305c"/><path d="M42 60C24 48 24 32 33 30 38 29 41 32 42 36 43 32 46 29 51 30 60 32 60 48 42 60Z" fill="#fff"/><circle id="ringp" cx="42" cy="42" r="40" fill="none" stroke="#ffd261" stroke-width="4" transform="rotate(-90 42 42)"/></svg></button>
+<div id="peek1"></div>
+<svg viewBox="0 0 300 200" aria-hidden="true"><g stroke="#6b3550" stroke-width="2.6" stroke-linejoin="round"><path d="M22 2H278Q298 2 298 22V178Q298 198 278 198H22Q2 198 2 178V22Q2 2 22 2Z" fill="#ff9db5"/><g id="sheetin"><rect x="22" y="14" width="256" height="166" rx="12" fill="#fffdf8"/><path d="M46 46H190M46 66H230M46 86H170" stroke="#f3c3d0" stroke-width="4" stroke-linecap="round"/><path transform="translate(232 44) scale(1.1)" d="M0 9C-12 1-10-10-4.5-10-1.5-10 0-8 0-6 0-8 1.5-10 4.5-10 10-10 12 1 0 9Z" fill="#ff7f9f"/></g><path d="M5 12 120 106Q150 128 180 106L295 12Q298 16 298 22V178Q298 198 278 198H22Q2 198 2 178V22Q2 16 5 12Z" fill="#ffcbd8"/><path d="M8 191 120 106M292 191 180 106" fill="none" stroke="#ee9db3"/><path id="flap" d="M22 2H278Q300 5 290 17L170 115Q150 130 130 115L10 17Q0 5 22 2Z" fill="#ffdfe7"/></g></svg>
+<button id="seal" aria-label="Deschide plicul"><svg viewBox="0 0 84 84"><path d="M42 3C54 1 60 9 68 14 78 20 82 30 80 42 83 54 74 62 68 70 60 79 52 81 42 80 31 83 23 77 15 70 6 63 3 54 4 42 1 31 8 21 15 14 23 7 32 1 42 3Z" fill="#f0476f" stroke="#6b3550" stroke-width="2.4"/><circle cx="42" cy="42" r="28" fill="#dc3560"/><path d="M42 61C22 48 23 30 33 29 38 28.5 41 32 42 36 43 32 46 28.5 51 29 61 30 62 48 42 61Z" fill="#fff"/><circle id="ringp" cx="42" cy="42" r="40" fill="none" stroke="#ffd261" stroke-width="5" stroke-linecap="round" transform="rotate(-90 42 42)"/></svg></button>
 </div>
 <p id="holdmsg">Ține apăsat pe sigiliu</p>
 </div>
@@ -23,10 +27,9 @@
 <div id="lights"></div>
 <div class="bar"><div id="top"><button id="back" hidden>Înapoi în cameră</button><span id="tally"></span><button id="sound" aria-pressed="false">Pornește muzica</button></div>
 </div>
-<section id="room"><div id="plan3"></div><p id="roomsay" class="say" role="status"></p></section>
+<section id="room"><div id="plan3"></div><div class="talk"><p id="roomsay" class="say" role="status"></p></div><div id="trail" aria-hidden="true"></div></section>
 <section id="game" hidden><div class="in">
-<div id="lvl"><span id="score"></span></div>
-<div id="head"><h1 id="name"></h1><p id="note"></p><p id="key" role="status" hidden>Flag capturat:<b id="word"></b></p></div>
+<div id="head"><span id="score"></span><h1 id="name"></h1><p id="note"></p><p id="key" role="status" hidden>Flag capturat:<b id="word"></b></p></div>
 <div id="work">
 <div id="vol"></div>
 <div id="sheet">
@@ -53,7 +56,7 @@
 </form>
 <div id="won" hidden>
 <p class="say">Când ai nevoie, sunt aici.</p>
-<div id="ticket"><strong>Bon pentru un abonament AI</strong><p>Pentru business-ul tău. Alegi tu care și când. Când ai nevoie de el, anunță-mă și ți-l activez.</p><span id="code"></span></div>
+<div id="coupon"><div id="peek3"></div><div id="ticket"><strong>Bon pentru un abonament AI</strong><p>Pentru business-ul tău. Alegi tu care și când. Când ai nevoie de el, anunță-mă și ți-l activez.</p><span id="code"></span></div></div>
 <p id="keep">Păstrează linkul din bara de adrese. Deschide bonul oricând, de pe orice telefon.</p>
 <a class="go" id="claim" target="_blank" rel="noopener">Revendică pe WhatsApp</a>
 </div>
@@ -70,21 +73,23 @@
 </main>
 <div id="toy" role="dialog" aria-modal="true" aria-label="Obiect din cameră" hidden>
 <div id="stage"></div>
-<p id="toysay" class="say" role="status"></p>
+<div class="talk"><div id="peek2"></div><p id="toysay" class="say" role="status"></p></div>
 <div id="toybtns"></div>
 <button class="go" id="toyback">Înapoi în cameră</button>
 </div>
 <div id="win" role="dialog" aria-modal="true" aria-label="Geam înghețat" hidden>
 <div id="frame"><div id="scene"></div><p id="wintext"></p><canvas id="frost"></canvas></div>
+<div id="ledge" aria-hidden="true"></div>
 <div id="winbar"><p id="winflag" role="status"></p><button id="wipeall">Topește gheața</button><button class="go" id="winnext" hidden></button></div>
 </div>
-<script src="content.js?v=31"></script>
-<script src="art.js?v=31"></script>
-<script src="music.js?v=31"></script>
-<script src="app.js?v=31"></script>
-<script src="months.js?v=31"></script>
-<script src="room.js?v=31"></script>
-<script src="toys.js?v=31"></script>
-<script src="start.js?v=31"></script>
+<script src="content.js?v=41"></script>
+<script src="art.js?v=41"></script>
+<script src="shapes.js?v=41"></script>
+<script src="music.js?v=41"></script>
+<script src="app.js?v=41"></script>
+<script src="months.js?v=41"></script>
+<script src="room.js?v=41"></script>
+<script src="toys.js?v=41"></script>
+<script src="start.js?v=41"></script>
 </body>
 </html>

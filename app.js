@@ -7,13 +7,15 @@ const PAINT=L.length,ALL=[...L,{t:'Șevaletul',pts:400,key:'sunt aici',won:'Ți-
 // Both orders make a sentence, so both open the gift.
 const ANSWERS=['când|ai|nevoie|sunt aici','sunt aici|când|ai|nevoie'],CODE='XMAS{când_ai_nevoie_sunt_aici}';
 const fresh0=()=>({at:0,h:L.map(blank),painted:false,seen:ALL.map(()=>false),put:[],open:false,intro:false,found:[],figs:[],globed:false,all:false});
-let S=fresh0(),past=[],mode=1,fresh=-1,later;
+let S=fresh0(),past=[],mode=1,fresh=-1,pop=-1,later;
 const good=d=>d&&ALL[d.at]&&Array.isArray(d.seen)&&d.seen.length===ALL.length&&Array.isArray(d.put)&&Array.isArray(d.found)&&Array.isArray(d.figs)&&d.put.every(i=>ALL[i])&&Array.isArray(d.h)&&d.h.length===L.length&&d.h.every((h,i)=>Array.isArray(h)&&h.length===L[i].h.length&&h.every((r,j)=>Array.isArray(r)&&r.length===L[i].h[j].length&&r.every(v=>Number.isInteger(v)&&v>=0&&v<9)));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const solved=i=>i===PAINT?S.painted:check(L[i],S.h[i]).ok,go=el=>el.scrollIntoView({behavior:calm?'auto':'smooth'});
 
 /* ---------- views: room, game, gifts ---------- */
-function view(v){for(const i of['room','game','gifts'])$(i).hidden=i!==v;$('back').hidden=v==='room';$('tally').hidden=v!=='room';if(v==='room')drawRoom();scrollTo(0,0)}
+// A heart opens onto the new screen.
+function iris(){if(calm)return;document.querySelectorAll('.iris').forEach(e=>e.remove());const d=document.createElement('div');d.className='iris';d.innerHTML=`<svg viewBox="-50 -50 100 100" preserveAspectRatio="xMidYMid slice"><path fill-rule="evenodd" d="M-30000-30000H30000V30000H-30000Z${HEARTP}"/></svg>`;document.body.append(d);d.firstChild.firstChild.addEventListener('animationend',()=>d.remove())}
+function view(v){if(document.body.dataset.view&&document.body.dataset.view!==v)iris();document.body.dataset.view=v;for(const i of['room','game','gifts'])$(i).hidden=i!==v;$('back').hidden=v==='room';$('tally').hidden=v!=='room';if(v==='room')drawRoom();scrollTo(0,0)}
 $('back').onclick=()=>{clearTimeout(later);view('room')};
 
 /* ---------- levels ---------- */
@@ -37,13 +39,14 @@ function draw(){
   $('vol').innerHTML=axon(l,h,k.ok);
   for(const [id,now,want,ok,name] of [['ff',cols(h),cols(l.h),k.f,'Din față'],['fd',rows(h).reverse(),rows(l.h).reverse(),k.d,'Din dreapta']]){
     $(id).firstElementChild.innerHTML=elev(l,now,want,'h'+id);$(id).className=ok?'ok':'';$(id).lastElementChild.textContent=ok?name+' ✓':name}
-  for(const b of $('plan').querySelectorAll('button')){const r=+b.dataset.r,c=+b.dataset.c,v=h[r][c];b.textContent=v||'';b.className=(v?'up':'')+(fresh===r*10+c?' new':'');b.setAttribute('aria-label',`Rândul ${r+1}, coloana ${c+1}, înălțime ${v}`);b.disabled=k.ok}
+  for(const b of $('plan').querySelectorAll('button')){const r=+b.dataset.r,c=+b.dataset.c,v=h[r][c];b.textContent=v||'';b.className=(v?'up':'')+(fresh===r*10+c?' new':'');b.setAttribute('aria-label',`Rândul ${r+1}, coloana ${c+1}, înălțime ${v}`);b.disabled=k.ok;if(pop===r*10+c){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}
+  pop=-1;
   $('count').textContent=`${k.n} din ${k.N} cuburi`;
   $('msg').hidden=k.ok;$('msg').textContent=!k.ok&&k.f&&k.d&&k.full?(k.n>k.N?`Fațadele sunt bune, dar ai ${k.n-k.N} în plus.`:'Fațadele sunt bune, dar lipsește ceva.'):'';
   $('tools').hidden=k.ok;$('undo').disabled=!past.length}
 // Let her look at the finished volume before the window comes up.
 function finished(){const i=S.at;[0,2,4,5].forEach((n,k)=>setTimeout(()=>Music.on||Music.chime(n),k*140));$('vol').scrollIntoView({block:'nearest'});clearTimeout(later);later=setTimeout(()=>{if(S.at===i&&!S.seen[i]&&$('win').hidden)openWin(i)},L[i].won.length>30?5000:1900)} // a longer line gets time to be read
-function set(r,c,v){const h=S.h[S.at],top=Math.max(...L[S.at].h.flat());v=Math.max(0,Math.min(top,v));if(v===h[r][c])return;past.push(JSON.stringify(h));h[r][c]=v;save();draw();if(solved(S.at))finished()}
+function set(r,c,v){const h=S.h[S.at],top=Math.max(...L[S.at].h.flat());v=Math.max(0,Math.min(top,v));if(v===h[r][c])return;past.push(JSON.stringify(h));h[r][c]=v;pop=r*10+c;save();draw();if(solved(S.at))finished()}
 $('plan').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=+b.dataset.r,c=+b.dataset.c;fresh=-1;set(r,c,S.h[S.at][r][c]+mode)};
 const pick=m=>{mode=m;$('add').setAttribute('aria-pressed',m>0);$('sub').setAttribute('aria-pressed',m<0)};
 $('add').onclick=()=>pick(1);$('sub').onclick=()=>pick(-1);
@@ -57,19 +60,19 @@ $('revisit').onclick=()=>openWin(S.at);
 /* ---------- frosted window ---------- */
 let W=null;
 function openWin(i){
-  clearTimeout(later);const g=TEXT.geamuri[i]||{text:''},cv=$('frost');
+  iris();clearTimeout(later);const g=TEXT.geamuri[i]||{text:''},cv=$('frost');
   $('scene').innerHTML=g.foto?`<img src="${esc(g.foto)}" alt="">`:i===PAINT?PAINTING:axon(L[i],L[i].h,true);
   $('scene').className=i===PAINT&&!g.foto?'art':'';$('wintext').textContent=glue(g.text);$('win').hidden=false;document.body.classList.add('locked');
   const b=$('frame').getBoundingClientRect(),w=cv.clientWidth,h=cv.clientHeight,r=Math.min(2,devicePixelRatio||1);
   cv.width=w*r;cv.height=h*r;const x=cv.getContext('2d');x.scale(r,r);cv.className='';
   W={i,x,w,h,n:14,cells:new Set(),last:null,done:false};
   // frost: pale ice, denser at the edges, with feathered crystals
-  const f=x.createRadialGradient(w/2,h/2,Math.min(w,h)*.15,w/2,h/2,Math.max(w,h)*.7);f.addColorStop(0,'#dcd6f5');f.addColorStop(1,'#fdf3f8');x.fillStyle=f;x.fillRect(0,0,w,h);
+  const f=x.createRadialGradient(w/2,h/2,Math.min(w,h)*.15,w/2,h/2,Math.max(w,h)*.7);f.addColorStop(0,'#e3dcfa');f.addColorStop(1,'#fff5f9');x.fillStyle=f;x.fillRect(0,0,w,h);
   let seed=7+i;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   const fern=(a,c,ang,len,d)=>{if(len<5||d>4)return;const X=a+Math.cos(ang)*len,Y=c+Math.sin(ang)*len;x.lineWidth=Math.max(.5,2.2-d*.5);x.beginPath();x.moveTo(a,c);x.lineTo(X,Y);x.stroke();for(const t of [.35,.6,.85]){const px=a+(X-a)*t,py=c+(Y-c)*t;fern(px,py,ang+.8,len*.38*(1.3-t),d+1);fern(px,py,ang-.8,len*.38*(1.3-t),d+1)}};
   x.strokeStyle='rgba(255,255,255,.8)';
   for(let k=0;k<30;k++){const e=k%4,t=rnd(),p=e===0?[t*w,0,Math.PI/2]:e===1?[w,t*h,Math.PI]:e===2?[t*w,h,-Math.PI/2]:[0,t*h,0];fern(p[0],p[1],p[2]+(rnd()-.5)*1.1,h*(.16+rnd()*.24),0)}
-  x.fillStyle='#5b2a41';x.textAlign='center';x.font=`600 ${Math.min(40,w/9)}px Caveat,cursive`;x.fillText('Șterge geamul cu degetul',w/2,h*.5);
+  x.fillStyle=INK;x.textAlign='center';x.font=`600 ${Math.min(40,w/9)}px Caveat,cursive`;x.fillText('Șterge geamul cu degetul',w/2,h*.5);
   x.globalCompositeOperation='destination-out';x.lineCap=x.lineJoin='round';
   if(S.seen[i])reveal();else{$('winflag').textContent='';$('wipeall').hidden=false;$('winnext').hidden=true;$('wipeall').focus({preventScroll:true})}}
 function rub(e){
@@ -83,7 +86,7 @@ function reveal(){
   $('winflag').textContent=`XMAS{${ALL[i].key.replace(' ','_')}}`;$('wipeall').hidden=true;$('winnext').hidden=false;
   $('winnext').textContent=first?'Înapoi în cameră':'Închide';W.first=first;head();tiles();
   if(first&&!Music.on)[1,3,5].forEach((n,k)=>setTimeout(()=>Music.chime(n),k*160))}
-const closeWin=()=>{$('win').hidden=true;document.body.classList.toggle('locked',!!Toys.cur);W=null};
+const closeWin=()=>{iris();$('win').hidden=true;document.body.classList.toggle('locked',!!Toys.cur);W=null};
 {const f=$('frost');let down=false;
   f.onpointerdown=e=>{if(!W||W.done)return;down=true;W.last=null;try{f.setPointerCapture(e.pointerId)}catch{}rub(e)};
   f.onpointermove=e=>{if(down&&W&&!W.done)rub(e)};
@@ -111,7 +114,7 @@ function gift(){
   $('globe').hidden=!S.open;if(S.open){if(location.hash!==OPENED)history.replaceState(null,'',OPENED)}}
 const HEART='<svg viewBox="0 0 22 22"><path d="M11 20C-1 12 1 3 6 2.5 9 2.3 10.5 4 11 6 11.5 4 13 2.3 16 2.5 21 3 23 12 11 20Z" fill="COL"/></svg>';
 function burst(){if(calm)return;const y=innerHeight*.35,x=innerWidth/2;
-  for(let i=0;i<34;i++){const d=document.createElement('div');d.className='heart';d.style.left=x+'px';d.style.top=y+'px';d.innerHTML=HEART.replace('COL',['#ffd261','#ff9db5','#ff4f7d'][i%3]);document.body.append(d);
+  for(let i=0;i<34;i++){const d=document.createElement('div');d.className='heart';d.style.left=x+'px';d.style.top=y+'px';d.innerHTML=HEART.replace('COL',['#ffd261','#ff9db5','#ff5c86','#a9e3c6','#c9b8f2'][i%5]);document.body.append(d);
     const a=-Math.PI/2+(i/33-.5)*2.5,v=170+(i*61)%230,X=Math.cos(a)*v,Y=Math.sin(a)*v,s=.5+(i%4)*.28;
     d.animate([{transform:'translate(0,0) scale(0)',opacity:1},{transform:`translate(${X}px,${Y}px) scale(${s})`,opacity:1,offset:.35,easing:'ease-in'},{transform:`translate(${X*1.25}px,${Y+innerHeight*.75}px) scale(${s}) rotate(${(i%2?1:-1)*80}deg)`,opacity:0}],{duration:2300+(i%5)*260,easing:'cubic-bezier(.15,.7,.4,1)'}).onfinish=()=>d.remove()}}
 $('code').textContent=CODE;
@@ -130,14 +133,11 @@ const Book=(()=>{
     ['M22 132H178','M40 132V64H160V132','M32 64 100 22 168 64Z','M60 132V74','M80 132V74','M120 132V74','M140 132V74','M90 132V96H110V132','M100 40a7 7 0 1 0 .1 0'],
     ['M44 20H156V128H44Z','M54 30H146V118H54Z','M88 60a9 9 0 1 0 .1 0','M112 66a8 8 0 1 0 .1 0','M70 118Q70 80 88 80T102 102','M100 118Q98 84 112 84T132 118']
   ];
-  // The business cat steps in beside the easel: black fur, white collar, striped tie, briefcase. Origin at the paws.
-  const biz=()=>{const o='stroke="#120f18" stroke-width="1.6" stroke-linejoin="round"',b='#2b2834',eye=x=>`<circle cx="${x}" cy="-62" r="6" fill="#f3dc7c" ${o}/><circle cx="${x}" cy="-62" r="2.7" fill="#120f18"/><circle cx="${x+1.2}" cy="-63.4" r="1" fill="#fff"/>`;
-    return `<g transform="translate(150 139)"><g class="biz"><path d="M-16-5C-34 2-43-8-37-17-33-22-27-17-30-12-29-8-22-9-15-14Z" fill="${b}" ${o}/><path d="M-21 0C-25-26-15-42 0-42S25-26 21 0Q0 4-21 0Z" fill="${b}" ${o}/><path d="M-7 1V-14M7 1V-14" fill="none" stroke="#120f18" stroke-width="1.4" stroke-linecap="round"/>
-    <path d="M-4-41H4L8-13 0-5-8-13Z" fill="#e5446d" ${o}/><path d="M-5.200-33 4.800-39 5.500-34-6-27ZM-6.600-22 6.300-29.500 7-24.500-7.500-16ZM-5-10 7.600-17.300 8-13 4.500-9.500-2-7Z" fill="#fff"/><path d="M-4.500-42.500H4.500L3-35.500H-3Z" fill="#c22d57" ${o}/><path d="M-1-43-17-45-13-33ZM1-43 17-45 13-33Z" fill="#fff" ${o}/>
-    <path d="M-22-60-23-86-11-76Q0-79 11-76L23-86 22-60C22-48 11-43 0-43S-22-48-22-60Z" fill="${b}" ${o}/><path d="M-20-80-13.500-74-19.500-68ZM20-80 13.500-74 19.500-68Z" fill="#7d6070"/>${eye(-9.5)}${eye(9.5)}<path d="M-2.300-54.500H2.300L0-51.800Z" fill="#d98a98"/><path d="M0-51.800V-49.500M-4-48.500Q0-50.500 4-48.500" fill="none" stroke="#d9d3e0" stroke-width="1.3" stroke-linecap="round"/><path d="M-13-53-28-55M-13-51-28-49M13-53 28-55M13-51 28-49" fill="none" stroke="#8d8698" stroke-width="1"/>
-    <path d="M23-17V-21H31V-17" fill="none" stroke="#5b2a41" stroke-width="2"/><rect x="16" y="-17" width="22" height="17" rx="3" fill="#c98a55" ${o}/><path d="M16-9.500H38" fill="none" stroke="#5b2a41" stroke-width="1.4"/><rect x="25" y="-11.500" width="4" height="4" rx="1" fill="#ffe08a" stroke="#5b2a41" stroke-width="1"/></g></g>`.replace(/\.(\d)00\b/g,'.$1')};
+  // Pastel washes under each sketch, like water colour that spreads after the line is down.
+  const WASH=[[[104,84,46,20,'#ffe08a',-46],[60,136,40,9,'#ffc3d2',0]],[[92,66,40,28,'#ffd3a8',0],[72,82,34,12,'#c9b8f2',0]],[[100,90,82,24,'#a9d8ff',0],[104,62,40,16,'#fff1c9',0]],[[100,100,56,30,'#ffd9c2',0],[100,46,52,17,'#ff9db5',0]],[[100,74,42,40,'#ffe3ea',0],[100,96,34,20,'#c4efd9',0]]];
+  const wash=i=>(WASH[i%5]||[]).map((w,k)=>`<g class="wash" style="animation-delay:${(1.1+k*.25).toFixed(2)}s"><ellipse cx="${w[0]}" cy="${w[1]}" rx="${w[2]}" ry="${w[3]}" fill="${w[4]}" opacity=".62" transform="rotate(${w[5]} ${w[0]} ${w[1]})"/></g>`).join('');
   let next=-1,busy=0;
-  const page=i=>{$('page').innerHTML=i<0?'':`<svg viewBox="0 0 200 150" aria-hidden="true"><g ${i===1?'transform="translate(-22 16) scale(.88)"':''}>${PAGES[i%PAGES.length].map((d,k)=>`<path class="ink" d="${d}" pathLength="1" style="animation-delay:${(.25+k*.22).toFixed(2)}s"/>`).join('')}</g>${i===1?biz():''}</svg>`};
+  const page=i=>{$('page').innerHTML=i<0?'':`<svg viewBox="0 0 200 150" aria-hidden="true"><g ${i===1?'transform="translate(-22 16) scale(.88)"':''}>${wash(i)}${PAGES[i%PAGES.length].map((d,k)=>`<path class="ink" d="${d}" pathLength="1" style="animation-delay:${(.25+k*.22).toFixed(2)}s"/>`).join('')}</g>${i===1?`<g transform="translate(152 140) scale(.98)"><g class="biz">${bizCat()}</g></g>`:''}</svg>`};
   $('book').onclick=()=>{const T=TEXT.caiet,now=Date.now();if(now-busy<700||!T.length)return;busy=now;next=(next+1)%T.length;const i=next,b=$('book');
     b.classList.add('open');b.classList.remove('turn');void b.offsetWidth;b.classList.add('turn');page(i);$('line').style.opacity=0;
     setTimeout(()=>{if(next!==i)return;$('line').textContent=glue(T[i]);$('line').style.opacity=1;$('count2').textContent=`${i+1} din ${T.length}`;if(i===T.length-1&&TEXT.final){$('end').textContent=TEXT.final;$('end').hidden=false}},calm?0:350);if(!Music.on)Music.chime(i)};
@@ -148,14 +148,19 @@ const label=()=>{$('sound').textContent=Music.on?'Oprește muzica':'Pornește mu
 $('sound').onclick=()=>{Music.on?Music.stop():Music.play();label()};
 function envelope(){$('hello').textContent=TEXT.nume?`Pentru ${TEXT.nume}`:'Pentru tine';$('intro').className='';$('intro').hidden=false;document.body.classList.add('locked')}
 function unseal(){if($('intro').className)return;S.intro=true;save();Music.play();label();$('intro').className='out';document.body.classList.remove('locked');setTimeout(()=>$('intro').hidden=true,calm?0:2000)}
-{const s=$('seal');let t;const off=()=>{clearTimeout(t);s.classList.remove('hold')};
+{const s=$('seal');let t;const off=()=>{clearTimeout(t);s.classList.remove('hold');$('peek1').innerHTML=peek()};
   let t0=0;
-  s.onpointerdown=e=>{t0=e.timeStamp;try{s.setPointerCapture(e.pointerId)}catch{}s.classList.add('hold');t=setTimeout(()=>{$('holdmsg').textContent='Acum dă-i drumul'},900)};
+  s.onpointerdown=e=>{t0=e.timeStamp;try{s.setPointerCapture(e.pointerId)}catch{}s.classList.add('hold');$('peek1').innerHTML=peek('shut');t=setTimeout(()=>{$('holdmsg').textContent='Acum dă-i drumul'},900)};
   // Opening on release keeps it inside a user gesture, so the music is allowed to start.
   s.onpointerup=e=>{off();if(t0&&e.timeStamp-t0>=700)unseal();t0=0};s.onpointercancel=()=>{off();t0=0};s.oncontextmenu=e=>e.preventDefault();
   s.onclick=e=>{if(e.detail===0)unseal()}}
-$('lights').innerHTML=Array.from({length:18},()=>'<svg viewBox="0 0 40 34" aria-hidden="true"><path d="M0 3Q20 17 40 3"/><rect x="17" y="8" width="6" height="6"/><ellipse cx="20" cy="21" rx="5.5" ry="8"/></svg>').join('');
+$('lights').innerHTML=Array.from({length:18},()=>'<svg viewBox="0 0 40 38" aria-hidden="true"><path d="M0 3Q20 18 40 3"/><g><rect x="16" y="8" width="8" height="6" rx="2"/><ellipse cx="20" cy="22" rx="7" ry="9"/><circle cx="17.5" cy="19" r="1.900"/></g></svg>').join('').replace(/1\.900/g,'1.9');
 $('lights').onpointerdown=e=>{const b=e.target.closest('svg');if(!b)return;Music.chime([...$('lights').children].indexOf(b));b.classList.remove('ring');void b.getBoundingClientRect();b.classList.add('ring')};
-$('snow').innerHTML=Array.from({length:26},(_,i)=>`<i style="left:${(i*37)%100}%;--s:${3+i%4}px;animation-duration:${11+(i*5)%12}s;animation-delay:${-(i*3.7)%20}s"></i>`).join('');
+$('snow').innerHTML=Array.from({length:24},(_,i)=>`<i class="${i%5===2?'h':''}" style="left:${(i*37)%100}%;--s:${i%5===2?11:5+i%4*2}px;animation-duration:${13+(i*5)%12}s;animation-delay:${-(i*3.7)%24}s"></i>`).join('');
+for(const h of document.querySelectorAll('.hills'))h.innerHTML=VILLAGE;
+$('peek1').innerHTML=peek();$('peek2').innerHTML=peek();$('peek3').innerHTML=peek('shut');
+// A few hearts and stars wherever she taps, except while drawing or wiping.
+if(!calm)addEventListener('pointerdown',e=>{if(e.target.closest('canvas,#gas'))return;for(let i=0;i<6;i++){const d=document.createElement('div'),t=i/6*6.283+.4,r=26+(i%3)*10;d.className='spark';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';d.innerHTML=`<svg viewBox="-11 -11 22 22"><path d="${i%2?starP:HEARTP}" fill="${PASTEL[i%5]}" stroke="#fff" stroke-width="2" paint-order="stroke"/></svg>`;document.body.append(d);
+  d.animate([{transform:'scale(.2)',opacity:1},{transform:`translate(${Math.cos(t)*r}px,${Math.sin(t)*r}px) scale(1) rotate(${i%2?60:-40}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(t)*r*1.3}px,${Math.sin(t)*r*1.3+10}px) scale(.3)`,opacity:0}],{duration:620,easing:'ease-out'}).onfinish=()=>d.remove()}},{passive:true});
 $('again').onclick=()=>{S=fresh0();history.replaceState(null,'',location.pathname+location.search);Book.reset();$('say').textContent='';$('holdmsg').textContent='Ține apăsat pe sigiliu';gift();S.at=0;draw();view('room');envelope()};
 

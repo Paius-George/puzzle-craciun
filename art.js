@@ -9,7 +9,7 @@ const rows=h=>h.map(r=>Math.max(...r)),cols=h=>h[0].map((_,c)=>Math.max(...h.map
 const A=34.64,B=20;
 function axon(l,h,done){
   const R=h.length,C=h[0].length,H=Math.max(...l.h.flat()),Z=40*l.k,p=(c,r,z)=>((c-r)*A).toFixed(1)+','+((c+r)*B-z*Z).toFixed(1),
-  look=done?l.look:'',car=look==='car',poly=(f,...q)=>`<polygon points="${q.join(' ')}" fill="${f}" stroke="var(--line)" stroke-width="1.3" stroke-linejoin="round"/>`,
+  look=done?l.look:'',car=look==='car',poly=(f,...q)=>`<polygon points="${q.join(' ')}" fill="${f}" stroke="var(--line)" stroke-width="1.7" stroke-linejoin="round"/>`,
   // Colours of the top, right and left faces: plain model first, then the solved looks.
   [top,side,front]={'':['var(--top)','var(--side)','var(--top)'],tree:['#fff','#3d9c70','#5cbc8c'],town:['#fff','#e58a76','#f8a992'],car:['#4a8be0','#1d4c94','#2f69bd']}[look],up=l.up;
   const face=(m,x,y)=>`<g transform="matrix(${m} 0 ${-Z} ${x} ${y})">`,pane=z=>`<rect x=".3" y="${z+.28}" width=".4" height=".46" fill="#ffd261" stroke="#5a2413" stroke-width="1"/>`,
@@ -33,7 +33,7 @@ function axon(l,h,done){
     const ball=(x,y,z,f)=>{const [a,b]=p(x,y,z).split(',');return `<circle cx="${a}" cy="${b}" r="5" fill="${f}" stroke="var(--line)" stroke-width="1.2"/>`};
     s+=ball(.5,3,.5,'#d8322a')+ball(1.5,3,.5,'#ffd261')+ball(2.5,3,.5,'#d8322a')+ball(3,2.5,.5,'#ffd261')+ball(3,1.5,.5,'#d8322a')+ball(3,.5,.5,'#ffd261')+ball(1.5,2,2.5,'#d8322a')+ball(2,1.5,1.6,'#ffd261');
     const [x,y]=p(1.5,1.5,3).split(',');s+=star(x,y-12,1.5)}
-  if(car){const [x,y]=p(2.5,2,2).split(',').map(Number),tri=(b,t,w)=>`<path d="M${x-w} ${y-b}L${x} ${y-t}L${x+w} ${y-b}Q${x} ${y-b+9} ${x-w} ${y-b}Z" fill="#2f9e62" stroke="var(--line)" stroke-width="1.3" stroke-linejoin="round"/>`;
+  if(car){const [x,y]=p(2.5,2,2).split(',').map(Number),tri=(b,t,w)=>`<path d="M${x-w} ${y-b}L${x} ${y-t}L${x+w} ${y-b}Q${x} ${y-b+9} ${x-w} ${y-b}Z" fill="#2f9e62" stroke="var(--line)" stroke-width="1.7" stroke-linejoin="round"/>`;
     s+=`<path d="M${x-4} ${y+3}v-14h8v14z" fill="#7a4526" stroke="var(--line)" stroke-width="1.2"/>`+tri(8,46,27)+tri(28,62,21)+tri(46,78,15)+star(x,y-80,.9)}
   return s+'</svg>'}
 // Current silhouette is hatched; anything above the target outline is orange.
@@ -44,17 +44,15 @@ function elev(l,now,want,id){
   want.forEach((v,i)=>d+=`V${(H-v)*Z}H${(i+1)*u}`);
   return s+`<path d="${d}V${H*Z}Z" fill="none" stroke="var(--ink)" stroke-width="2.2"/></svg>`}
 function check(l,h){const f=same(cols(h),cols(l.h)),d=same(rows(h),rows(l.h)),n=sum(h),N=sum(l.h),full=l.h.every((q,r)=>q.every((v,c)=>!v===!h[r][c]));return{f,d,n,N,full,ok:f&&d&&n===N&&full}}
-// Gift box in the same axonometry; the lid lifts when open.
+// Gift box in the same axonometry, with a face; the lid lifts when open.
 function box(open){
-  const p=(x,y,z)=>((x-y)*A).toFixed(1)+','+((x+y)*B-z*40).toFixed(1),q=(f,...a)=>`<polygon points="${a.join(' ')}" fill="${f}" stroke="#5b2a41" stroke-width="2" stroke-linejoin="round"/>`,
-  prism=(a,b,z0,z1,t,l,r)=>q(l,p(a,b,z0),p(b,b,z0),p(b,b,z1),p(a,b,z1))+q(r,p(b,b,z0),p(b,a,z0),p(b,a,z1),p(b,b,z1))+q(t,p(a,a,z1),p(b,a,z1),p(b,b,z1),p(a,b,z1)),
-  O='#ff7f9f',up=open?1.5:0,z=2.1+up,e=-.12,f=3.12,top=z+.6;
-  let s=`<svg viewBox="-116 ${open?-200:-140} 232 ${open?330:270}" role="img" aria-label="${open?'Cutia deschisă':'Cutia închisă'}">`;
-  s+=prism(0,3,0,2.1,open?'#a8385c':'#fff','#fff','#ffd9e0');
-  s+=q(O,p(1.25,3,0),p(1.75,3,0),p(1.75,3,2.1),p(1.25,3,2.1))+q('#d93663',p(3,1.75,0),p(3,1.25,0),p(3,1.25,2.1),p(3,1.75,2.1));
-  s+=prism(e,f,z,top,'#fff','#fff','#ffd9e0');
-  s+=q(O,p(1.25,f,z),p(1.75,f,z),p(1.75,f,top),p(1.25,f,top))+q('#d93663',p(f,1.75,z),p(f,1.25,z),p(f,1.25,top),p(f,1.75,top));
-  s+=q(O,p(1.25,e,top),p(1.75,e,top),p(1.75,f,top),p(1.25,f,top))+q(O,p(e,1.25,top),p(f,1.25,top),p(f,1.75,top),p(e,1.75,top));
-  const y=60-top*40;
-  return s+`<path d="M0 ${y}C-16 ${y-34} -58 ${y-34} -50 ${y-10}C-46 ${y+4} -16 ${y+4} 0 ${y}ZM0 ${y}C16 ${y-34} 58 ${y-34} 50 ${y-10}C46 ${y+4} 16 ${y+4} 0 ${y}Z" fill="${O}" stroke="#5b2a41" stroke-width="2"/><circle cx="0" cy="${y-2}" r="7" fill="#d93663" stroke="#5b2a41" stroke-width="2"/></svg>`}
-
+  const p=(x,y,z)=>[(x-y)*A,(x+y)*B-z*40],at=(...a)=>p(...a).map(n=>n.toFixed(1)).join(' '),q=(f,...a)=>`<path d="M${a.join('L')}Z" fill="${f}"/>`,PK='#ff8fab',DK='#f0668a',up=open?1.55:0,z=2.05+up,e=-.16,f=3.16,top=z+.66,
+  plane=(y,s)=>`<g transform="matrix(${A} ${B} 0 -40 ${-y*A} ${y*B})">${s}</g>`,side=(x,s)=>`<g transform="matrix(${-A} ${B} 0 -40 ${x*A} ${x*B})">${s}</g>`,
+  hearts=[[.55,.5],[1.5,.95],[2.45,.5],[.55,1.5],[2.45,1.5]].map(h=>`<path transform="translate(${h[0]} ${h[1]}) scale(.021 -.021)" d="${HEARTP}" fill="#ffc3d2"/>`).join(''),
+  bow=`<path d="M0 0C-10-30-50-40-54-18-57 2-22 8 0 0ZM0 0C10-30 50-40 54-18 57 2 22 8 0 0Z" fill="${PK}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-10-7Q-26-22-40-17M10-7Q26-22 40-17" fill="none" stroke="${DK}" stroke-width="2.4" stroke-linecap="round"/><path d="M-5 3Q-16 16-27 18L-19 24-14 32Q-2 20 3 5ZM5 3Q16 16 27 18L19 24 14 32Q2 20-3 5Z" fill="${DK}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><ellipse cy="-3" rx="9.5" ry="8.5" fill="${PK}" stroke="${INK}" stroke-width="2.2"/>`,
+  smile=[.95,2.05].map(u=>open?`<path d="M${u-.2} 1.08Q${u} 1.42 ${u+.2} 1.08" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>`:`<ellipse cx="${u}" cy="1.15" rx=".13" ry=".18" fill="${INK}"/><circle cx="${u+.05}" cy="1.23" r=".05" fill="#fff"/>`).join('')+`<path d="M1.330 .92Q1.500 ${open?.5:.7} 1.670 .92${open?'Z':''}" fill="${open?DK:'none'}" stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx=".58" cy=".84" rx=".2" ry=".12" fill="#ff9db5"/><ellipse cx="2.42" cy=".84" rx=".2" ry=".12" fill="#ff9db5"/>`;
+  let s=`<svg viewBox="-122 ${open?-226:-160} 244 ${open?362:296}" role="img" aria-label="${open?'Cutia deschisă':'Cutia închisă'}"><ellipse cy="66" rx="106" ry="58" fill="${INK}" opacity=".12"/>`;
+  s+=solid(p,0,0,0,3,3,2.05,[open?'#b8456c':'#fff','#fff','#ffe1e9'],11,side(3,hearts))+plane(3,smile);
+  if(open)s+=[[-34,-30,1.2,'#ffd261'],[4,-46,1.6,'#ff7f9f'],[36,-26,1.1,'#a9e3c6'],[-8,-14,.9,'#c9b8f2']].map((h,i)=>`<g transform="translate(${h[0]} ${h[1]})"><g class="float" style="animation-delay:${-i*.6}s"><path transform="scale(${h[2]})" d="${HEARTP}" fill="${h[3]}" stroke="${INK}" stroke-width="1.6"/></g></g>`).join('');
+  s+=`<g class="lid">`+solid(p,e,e,z,f,f,top,['#fff5f8','#fff','#ffe1e9'],11,q(PK,at(1.18,f,z),at(1.82,f,z),at(1.82,f,top),at(1.18,f,top))+q(DK,at(f,1.82,z),at(f,1.18,z),at(f,1.18,top),at(f,1.82,top))+q(PK,at(1.18,e,top),at(1.82,e,top),at(1.82,f,top),at(1.18,f,top))+q(PK,at(e,1.18,top),at(f,1.18,top),at(f,1.82,top),at(e,1.82,top)));
+  return s+`<g transform="translate(0 ${60-top*40-2})">${bow}</g></g></svg>`}

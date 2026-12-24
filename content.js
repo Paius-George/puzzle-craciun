@@ -38,7 +38,7 @@ const TEXT={
     cutii:['Știu, le vrei pe toate.','Le ai pe toate.'],
     taietei:['Nivelul 1. Asta nici nu e mâncare iute.','Nivelul 2. Încă vorbești normal.','Nivelul 3. Acum începe.','Nivelul 4. Ți-ai ridicat toleranța, se vede.','Nivelul 5. Tu ești bine. Laptele e pentru mine.'],
     muzica:'Doar Irina Rimes. Știu.',
-    bmw:['E92. Înțeleg pasiunea.','E82. Dacă îl alegi pe ăsta, suntem matchy.'],
+    bmw:['E92. Ți-a apărut de vreo 20 de ori pe FYP într-o zi. E clar un semn.','E82. Dacă îl alegi pe ăsta, suntem matchy.'],
     // Peretele cu 12 rame, câte o poză pe lună.
     rame:{
       inchis:'12 rame goale, câte una pe lună. Prima se deschide pe 1 ianuarie.',
