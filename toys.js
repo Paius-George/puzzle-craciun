@@ -110,6 +110,11 @@ const Toys=(()=>{
             <g id="pet" transform="translate(264 204) scale(1.02)">${cat(1)}</g></g><rect x="22" y="16" width="296" height="194" rx="11" fill="none" stroke="${INK}" stroke-width="2"/></svg>`)};
       const turn=(k,m)=>()=>{S.rice[k]=(S.rice[k]+1)%m;save();f(false);if(!Music.on)Music.chime(S.rice[k]+k*2)};
       f(true);say(T.laptop);found('laptop');btns(['Alte culori',turn(0,RICE.length)],['Alt fundal',turn(1,W.length)])},
+    // Red roses with a note; watering opens the buds one after another.
+    flowers(){let n=2,busy=false;const f=()=>{st.innerHTML=trim(`<svg id="roses" class="sc" viewBox="-86 -172 172 180">${el(0,2,46,6,INK,'opacity=".12"')}${rosePot(i=>i<n,n>=ROSES.length?'happy':'')}</svg>`)};
+      const water=()=>{if(busy)return;busy=true;const go=()=>{if(cur!=='flowers')return;if(n>=ROSES.length){busy=false;f();return}n++;f();st.querySelector(`.rose[data-i="${n-1}"]`).classList.add('bloom');if(!Music.on)Music.chime(n);if(n<ROSES.length)setTimeout(go,calm?0:330);else{busy=false;if(!calm)burst()}};
+        $('roses').insertAdjacentHTML('beforeend',Array.from({length:9},(_,i)=>`<path class="drop" style="--n:${i}" transform="translate(${-56+i*14} ${-168+(i%3)*7})" d="M0-6C5 0 5 5 0 5S-5 0 0-6Z" fill="#8fd3ff" stroke="${INK}" stroke-width="1.5"/>`).join(''));setTimeout(go,calm?0:900)};
+      f();say(T.flori);found('flowers');btns(['Udă-i',water])},
     pad(){let soft=true,len=0;const c=canvas(680,760,([a,b],[X,Y])=>{const d=Math.hypot(X-a,Y-b),n=Math.max(1,d/1.6|0);len+=d;g.fillStyle=soft?'rgba(60,60,62,.30)':'rgba(16,16,18,.55)';const r=soft?2.2:8;for(let k=0;k<=n;k++)for(let j=0;j<(soft?4:16);j++){const t=k/n,u=Math.random()*6.28,q=Math.sqrt(Math.random())*r;g.fillRect(a+(X-a)*t+Math.cos(u)*q,b+(Y-b)*t+Math.sin(u)*q,1.5,1.5)}if(len>500)found('pad')});c.className='paper';const g=c.getContext('2d');
       const f=()=>{btns(['2B',()=>{soft=true;f()}],['7B',()=>{soft=false;f()}],['Foaie nouă',()=>{g.clearRect(0,0,680,760)}]);[...$('toybtns').children].slice(0,2).forEach((b,i)=>b.setAttribute('aria-pressed',soft===!i))};say(T.creioane);f();fit(c,680/760)}
   };

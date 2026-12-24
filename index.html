@@ -6,9 +6,9 @@
 <title>Camera ta de Crăciun</title>
 <meta name="theme-color" content="#ffdbe5">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="favicon.svg?v=43" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=45" type="image/svg+xml">
 <link rel="preload" href="fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=43">
+<link rel="stylesheet" href="style.css?v=45">
 </head>
 <body>
 <div class="hills" aria-hidden="true"></div>
@@ -27,7 +27,7 @@
 <div id="lights"></div>
 <div class="bar"><div id="top"><button id="back" hidden>Înapoi în cameră</button><span id="tally"></span><button id="sound" aria-pressed="false">Pornește muzica</button></div>
 </div>
-<section id="room"><div id="plan3"></div><div class="talk"><p id="roomsay" class="say" role="status"></p></div><div id="trail" aria-hidden="true"></div></section>
+<section id="room"><div id="roombox"><div id="plan3"></div><button id="mail" aria-label="Citește iar scrisoarea"><svg viewBox="0 0 64 48" aria-hidden="true"><g stroke="#6b3550" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="5" width="58" height="40" rx="7" fill="#ffcbd8"/><path d="M5 9 27 28Q32 32 37 28L59 9Q57 5 53 5H11Q7 5 5 9Z" fill="#ffdfe7"/></g><path transform="translate(32 29) scale(.95)" d="M0 9C-12 1-10-10-4.5-10-1.5-10 0-8 0-6 0-8 1.5-10 4.5-10 10-10 12 1 0 9Z" fill="#df3764"/></svg><span>Scrisoarea</span></button></div><div class="talk"><p id="roomsay" class="say" role="status"></p></div><div id="trail" aria-hidden="true"></div></section>
 <section id="game" hidden><div class="in">
 <div id="head"><span id="score"></span><h1 id="name"></h1><p id="note"></p><p id="key" role="status" hidden>Flag capturat:<b id="word"></b></p></div>
 <div id="work">
@@ -77,19 +77,23 @@
 <div id="toybtns"></div>
 <button class="go" id="toyback">Înapoi în cameră</button>
 </div>
+<div id="letter" role="dialog" aria-modal="true" aria-label="Scrisoarea" hidden>
+<div id="sheetwrap" tabindex="0"><div id="paper"><div id="peek4"></div><div id="ltext"></div></div></div>
+<button class="go" id="lclose">Închide scrisoarea</button>
+</div>
 <div id="win" role="dialog" aria-modal="true" aria-label="Geam înghețat" hidden>
 <div id="frame"><div id="scene"></div><p id="wintext"></p><canvas id="frost"></canvas></div>
 <div id="ledge" aria-hidden="true"></div>
 <div id="winbar"><p id="winflag" role="status"></p><button id="wipeall">Topește gheața</button><button class="go" id="winnext" hidden></button></div>
 </div>
-<script src="content.js?v=43"></script>
-<script src="art.js?v=43"></script>
-<script src="shapes.js?v=43"></script>
-<script src="music.js?v=43"></script>
-<script src="app.js?v=43"></script>
-<script src="months.js?v=43"></script>
-<script src="room.js?v=43"></script>
-<script src="toys.js?v=43"></script>
-<script src="start.js?v=43"></script>
+<script src="content.js?v=45"></script>
+<script src="art.js?v=45"></script>
+<script src="shapes.js?v=45"></script>
+<script src="music.js?v=45"></script>
+<script src="app.js?v=45"></script>
+<script src="months.js?v=45"></script>
+<script src="room.js?v=45"></script>
+<script src="toys.js?v=45"></script>
+<script src="start.js?v=45"></script>
 </body>
 </html>

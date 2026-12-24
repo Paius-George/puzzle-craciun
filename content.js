@@ -47,7 +47,21 @@ const TEXT={
       plin:'Un an întreg pe perete. Mai trebuie un perete.'
     },
     creioane:'2B pentru linii, 7B pentru umbre.',
-    laptop:'Dacă vrei să te muți pe Arch, mi-ar plăcea foarte mult să ți-l customizez cum vrei tu :3'
+    laptop:'Dacă vrei să te muți pe Arch, mi-ar plăcea foarte mult să ți-l customizez cum vrei tu :3',
+    flori:'Îmi pare rău că nu ți-am cumpărat flori și știu că ți-am stricat noțiunea despre ele, dar mai vreau o șansă anul ăsta. Chiar vreau și încerc să te fac cât mai fericită posibil.'
+  },
+  // Scrisoarea care apare după ce se deschide plicul. Fiecare rând din listă e un paragraf.
+  scrisoare:{
+    text:[
+      'Iubire,',
+      'Îmi pare rău că nu am scris scrisoarea fizic, dar făcusem deja site-ul și voiam să o scriu aici, ca să te ghidez și pentru restul de cadouri.',
+      'Știu că în ultimele luni ai auzit cam des „n-am timp”. Între job, facultate și licență, n-am stat sau vorbit cu tine cât aș fi vrut. Mulțumesc că înțelegi situația atât de bine.',
+      'Când ți-am zis de job, mi-ai scris că ești foarte mândră de mine. Și eu sunt foarte mândru de tine. Chiar și când ai o grămadă de teme, ești atât de motivată încât te chinui până le termini. Și le termini din timp, ca să-ți faci timp și pentru mine. Apreciez mult tot ce faci.',
+      'Abia aștept să ne mutăm împreună și să-l luăm pe Miti la plimbare, cum ai zis.',
+      'Acum, ca să înțelegi care e faza cu site-ul ăsta: ai mai multe taskuri de făcut pentru a descoperi cadoașele. De aici te las pe tine să îți dai seama :p',
+      'Te iubesc enooooorm.'
+    ],
+    semnat:'Iubu <3'
   },
   final:'Crăciun fericit. Te iubesc.',
   // Numărul tău fără +, de ex. '40712345678'. Gol = alege ea contactul din WhatsApp.

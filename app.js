@@ -109,6 +109,11 @@ $('lock').onsubmit=e=>{e.preventDefault();
   if(S.put.length<ALL.length){$('say').textContent='Folosește toate cuvintele.';return}
   if(ANSWERS.includes(S.put.map(i=>ALL[i].key).join('|'))){S.open=true;save();gift();head();burst();go($('gift'));return}
   $('say').textContent='Cuvintele sunt bune. Ordinea nu.';$('lock').classList.remove('no');void $('lock').offsetWidth;$('lock').classList.add('no')};
+// The letter: paragraphs appear one after another on lined paper.
+const Letter={open(first){const q=TEXT.scrisoare;first=first===true;if(!first)iris();$('lclose').textContent=first?'Începe':'Închide scrisoarea';$('ltext').innerHTML=q.text.map((t,i)=>`<p style="--n:${i}">${esc(glue(t))}</p>`).join('')+`<p class="sign" style="--n:${q.text.length}">${esc(q.semnat)}</p>`;$('letter').hidden=false;document.body.classList.add('locked');$('sheetwrap').scrollTop=0;$('lclose').focus({preventScroll:true});if(!Music.on)[0,2,4].forEach((n,k)=>setTimeout(()=>Music.chime(n),k*160))},
+  close(){iris();$('letter').hidden=true;document.body.classList.remove('locked');$('mail').focus({preventScroll:true})}};
+$('mail').onclick=()=>Letter.open();$('lclose').onclick=Letter.close;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('letter').hidden)Letter.close()});
 function gift(){
   $('gift').className=S.open?'open':'';$('lock').hidden=S.open;$('won').hidden=!S.open;$('box').innerHTML=box(S.open);tiles();
   $('globe').hidden=!S.open;if(S.open){if(location.hash!==OPENED)history.replaceState(null,'',OPENED)}}
@@ -147,7 +152,7 @@ const Book=(()=>{
 const label=()=>{$('sound').textContent=Music.on?'Oprește muzica':'Pornește muzica';$('sound').setAttribute('aria-pressed',Music.on)};
 $('sound').onclick=()=>{Music.on?Music.stop():Music.play();label()};
 function envelope(){$('hello').textContent=TEXT.nume?`Pentru ${TEXT.nume}`:'Pentru tine';$('intro').className='';$('intro').hidden=false;document.body.classList.add('locked')}
-function unseal(){if($('intro').className)return;S.intro=true;save();Music.play();label();$('intro').className='out';document.body.classList.remove('locked');setTimeout(()=>$('intro').hidden=true,calm?0:2000)}
+function unseal(){if($('intro').className)return;S.intro=true;save();Music.play();label();$('intro').className='out';document.body.classList.remove('locked');setTimeout(()=>Letter.open(true),calm?0:850);setTimeout(()=>$('intro').hidden=true,calm?0:2000)}
 {const s=$('seal');let t;const off=()=>{clearTimeout(t);s.classList.remove('hold');$('peek1').innerHTML=peek()};
   let t0=0;
   s.onpointerdown=e=>{t0=e.timeStamp;try{s.setPointerCapture(e.pointerId)}catch{}s.classList.add('hold');$('peek1').innerHTML=peek('shut');t=setTimeout(()=>{$('holdmsg').textContent='Acum dă-i drumul'},900)};
@@ -158,7 +163,7 @@ $('lights').innerHTML=Array.from({length:18},()=>'<svg viewBox="0 0 40 38" aria-
 $('lights').onpointerdown=e=>{const b=e.target.closest('svg');if(!b)return;Music.chime([...$('lights').children].indexOf(b));b.classList.remove('ring');void b.getBoundingClientRect();b.classList.add('ring')};
 $('snow').innerHTML=Array.from({length:24},(_,i)=>`<i class="${i%5===2?'h':''}" style="left:${(i*37)%100}%;--s:${i%5===2?11:5+i%4*2}px;animation-duration:${13+(i*5)%12}s;animation-delay:${-(i*3.7)%24}s"></i>`).join('');
 for(const h of document.querySelectorAll('.hills'))h.innerHTML=VILLAGE;
-$('peek1').innerHTML=peek();$('peek2').innerHTML=peek();$('peek3').innerHTML=peek('shut');
+$('peek1').innerHTML=peek();$('peek2').innerHTML=peek();$('peek3').innerHTML=peek('shut');$('peek4').innerHTML=peek();
 // A few hearts and stars wherever she taps, except while drawing or wiping.
 if(!calm)addEventListener('pointerdown',e=>{if(e.target.closest('canvas,#gas'))return;for(let i=0;i<6;i++){const d=document.createElement('div'),t=i/6*6.283+.4,r=26+(i%3)*10;d.className='spark';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';d.innerHTML=`<svg viewBox="-11 -11 22 22"><path d="${i%2?starP:HEARTP}" fill="${PASTEL[i%5]}" stroke="#fff" stroke-width="2" paint-order="stroke"/></svg>`;document.body.append(d);
   d.animate([{transform:'scale(.2)',opacity:1},{transform:`translate(${Math.cos(t)*r}px,${Math.sin(t)*r}px) scale(1) rotate(${i%2?60:-40}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(t)*r*1.3}px,${Math.sin(t)*r*1.3+10}px) scale(.3)`,opacity:0}],{duration:620,easing:'ease-out'}).onfinish=()=>d.remove()}},{passive:true});

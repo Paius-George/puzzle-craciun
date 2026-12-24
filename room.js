@@ -83,9 +83,10 @@ const ITEMS={ // id: [aria label, dot x, dot y, draw]
     return shade(6.95,7,1.05,1.05)+t(.02,'#b29edb',o)+t(.12,'#c9b8f2')+t(.24,'#ddd0fa',o)+flat(6.86,6.92,.24,ci(0,0,.8,'none','stroke="#fff" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"'))
       +block(6.2,6.6,.26,7.52,7.5,.38,['#fff','#ffe1e9','#fbc6d3'],4)+flat(0,0,.385,rc(6.34,6.74,1.04,.36,'#ffc3d2',.06,'stroke-width="0"')+rc(6.66,7.2,.4,.2,'#ffe1e9',.05,'stroke-width="0"'))
       +onRight(6.6,[[6.28,1],[7.44,-1]].map(([u,d])=>`<path d="M${u} 1.3L${u+.02*d} 1.7Q${u+.06*d} 1.8 ${u+.14*d} 1.72L${u+.46*d} 1.3Z" fill="#ff9db5" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`).join(''))
-      +block(6.2,6.5,.38,7.52,6.62,1.36,['#fff','#ffe1e9','#fbc6d3'],4)+onRight(6.62,`<rect x="6.29" y=".46" width="1.14" height=".8" rx=".07" fill="${q[2]}"/><text transform="translate(6.86 .73) scale(1 -1)" font-size=".42" font-weight="600" text-anchor="middle" fill="${q[4]}">arch</text>`)}]
+      +block(6.2,6.5,.38,7.52,6.62,1.36,['#fff','#ffe1e9','#fbc6d3'],4)+onRight(6.62,`<rect x="6.29" y=".46" width="1.14" height=".8" rx=".07" fill="${q[2]}"/><text transform="translate(6.86 .73) scale(1 -1)" font-size=".42" font-weight="600" text-anchor="middle" fill="${q[4]}">arch</text>`)}],
+  flowers:['Ghiveciul cu trandafiri',...px3(5,7.45,2.85),()=>{const [x,y]=px3(5,7.45);return shade(5.05,7.5,.62,.62)+`<g class="sc" transform="translate(${x} ${y+4}) scale(.53)">${trim(rosePot(()=>true,'',3))}</g>`}]
 };
-const ORDER=['photos','cat','boxes','car','globe','tree','city','pad','bmw','tv','gift','music','paint','noodles','laptop'],LEVEL={tree:0,city:1,car:2,paint:3},THINGS=['tree','city','car','paint','cat','bmw','tv','boxes','noodles','music','photos','pad','laptop'];
+const ORDER=['photos','cat','boxes','car','globe','tree','city','pad','bmw','tv','gift','music','paint','noodles','flowers','laptop'],LEVEL={tree:0,city:1,car:2,paint:3},THINGS=['tree','city','car','paint','cat','bmw','tv','boxes','noodles','music','photos','pad','laptop','flowers'];
 const isFound=i=>i in LEVEL?S.seen[LEVEL[i]]:S.found.includes(i);
 
 const HI=9.1;
@@ -105,7 +106,7 @@ function shell(){
   s+=shade(1.3,1.3,1.5,1.5)+shade(1.1,5.5,1.35,2.3)+shade(5.8,.9,2.1,.8)+shade(3.2,6.8,.8,1)+shade(2.95,2.4,.95,.95);
   const ring=Array.from({length:22},(_,i)=>{const a=i/22*2*Math.PI;return [2.02*Math.cos(a),2.02*Math.sin(a)]});
   s+=flat(5,5,0,ring.map(a=>ci(a[0].toFixed(2),a[1].toFixed(2),.3,'#fff',`stroke="${INK}" stroke-width="3.400"`)).join('')+ring.map(a=>ci(a[0].toFixed(2),a[1].toFixed(2),.3,'#fff')).join('')+ci(0,0,2.05,'#fff')+ci(0,0,1.86,'#c4efd9')+ci(0,0,1.5,'none','stroke="#fff" stroke-width="2.400" stroke-dasharray="1 8" stroke-linecap="round"')+ci(0,0,1.12,'#dff8ea'))+shade(5,5,1.1,1.1)+shade(6.95,3.05,1,1);
-  s+=[[1.6,7.55,80],[2.35,7.3,95],[4.35,7.5,88],[5.05,7.62,96],[5.8,7.35,70],[7.5,5.55,20],[7.45,4.9,5]].map(q=>flat(q[0],q[1],0,`<path transform="rotate(${q[2]}) scale(.0165)" d="${PAWP}" fill="#dda06a" opacity=".75"/>`)).join('');
+  s+=[[1.6,7.55,80],[2.35,7.3,95],[5.85,7.4,70],[7.5,5.55,20],[7.45,4.9,5]].map(q=>flat(q[0],q[1],0,`<path transform="rotate(${q[2]}) scale(.0165)" d="${PAWP}" fill="#dda06a" opacity=".75"/>`)).join('');
   return s+`</g><path d="${hull}" fill="none" stroke="${INK}" stroke-width="2"/>`}
 
 function drawRoom(){
