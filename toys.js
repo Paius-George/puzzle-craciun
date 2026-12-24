@@ -27,6 +27,8 @@ const Toys=(()=>{
   const sofa=([name,f])=>`<svg id="screen" viewBox="0 0 320 344"><g stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"><path d="M112 186 98 206M208 186 222 206" stroke-linecap="round" stroke-width="7"/><rect x="26" y="8" width="268" height="180" rx="24" fill="#b9a5e8"/><rect x="40" y="22" width="240" height="152" rx="14" fill="${f}"/></g>${[[66,50,1.3],[252,60,1],[74,142,.9],[246,140,1.4],[160,44,.8]].map(q=>`<path transform="translate(${q[0]} ${q[1]}) scale(${q[2]})" d="${HEARTP}" fill="#fff" opacity=".85"/>`).join('')}<text x="160" y="112" text-anchor="middle" font-size="38" font-weight="600" fill="${INK}">${name}</text>
     <g stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"><circle cx="84" cy="272" r="26" fill="#6b4a3a"/><circle cx="236" cy="272" r="26" fill="#8a5f45"/>${hat(84,'#ff7f9f','#e5557a')+hat(236,'#7fcfa6','#58b488')}</g><g transform="translate(160 292) scale(1.05)">${cat(1)}</g>
     <g stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"><rect x="22" y="282" width="276" height="70" rx="26" fill="#ff9db5"/><rect x="4" y="296" width="38" height="60" rx="18" fill="#ffb9c9"/><rect x="278" y="296" width="38" height="60" rx="18" fill="#ffb9c9"/></g></svg>`;
+  // name, wallpaper top and bottom, window, text, accent
+  const RICE=[['roz','#ffe3ea','#ffb3c6','#fffafc','#6b3550','#e8537c'],['mentă','#e0f8eb','#a3dfc1','#fbfffd','#2c5a48','#2f9a6e'],['lavandă','#ece4ff','#c4b0f2','#fdfbff','#4a3a78','#8262cf'],['cer','#e0f3ff','#a5d3f3','#fbfeff','#2d4d6b','#3585c4'],['noapte','#5a4690','#33285c','#2b2346','#f6ecff','#ff9db5']];
   const PLAY={
     cat(){ // he sits at the window and follows the lights, or the finger
       const name=TEXT.pisica.nume,B=[[-70,-112],[-43,-103],[-15,-98.500],[16,-98.500],[44,-103],[70,-112]],COL=['#ff5c86','#ffd261','#7fd0ff','#7fdcab'];
@@ -92,10 +94,26 @@ const Toys=(()=>{
       function one(i){const p=Months.pics[i];st.innerHTML=`<img id="bigpic" src="${esc(p.url)}" alt="Poza din ${Months.NAMES[i]}">`;say(`${cap(Months.NAMES[i])} ${Months.Y}`);
         btns(['Toate lunile',wall],...(p.shared?[]:[['Trimite-mi-o',()=>Months.send(i).catch(()=>say('Nu s-a putut trimite. Încearcă din galerie.'))],['Schimbă',()=>ask(i)]]))}
       wall();Months.ready.then(()=>{if(here()&&$('wall'))wall()});found('photos')},
+    // Arch with a tiling desktop: she picks the colours and the wallpaper, Miti stays as the desktop pet.
+    laptop(){const F='font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-weight="600" xml:space="preserve"',W=['inimioare','lăbuțe','sat'];
+      const f=(first)=>{const [n,a,b,win,ink,hi]=RICE[S.rice[0]],w=S.rice[1],t=(x,y,s,c=ink,z=10.5)=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" ${F}>${s}</text>`,
+          wn=(x,y,W,H,s)=>`<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="10" fill="${win}" stroke="${hi}" stroke-width="2.2"/>${s}`,
+          key=(x,y,W)=>`<rect x="${x}" y="${y}" width="${W}" height="7" rx="3" fill="#fff"/>`;
+        const paper=w===2?VILLAGE.replace('<svg ','<svg x="22" y="86" width="296" height="124" '):Array.from({length:42},(_,i)=>`<path transform="translate(${34+(i%7)*46+(i/7&1)*23} ${26+(i/7|0)*36}) rotate(${i%2?14:-12}) scale(${w?1.05:.85})" d="${w?PAWP:HEARTP}" fill="#fff" opacity=".6"/>`).join('');
+        st.innerHTML=trim(`<svg id="arch" class="sc" viewBox="-4 -26 348 296"><defs><linearGradient id="wp" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><clipPath id="lcd"><rect x="22" y="16" width="296" height="194" rx="11"/></clipPath></defs>
+          <g stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"><path d="M40 6 44-17Q46-23 52-19L82 6ZM300 6 296-17Q294-23 288-19L258 6Z" fill="${hi}"/><rect x="8" y="2" width="324" height="222" rx="20" fill="#fff"/><path d="M12 224H328L342 258Q345 268 334 268H6Q-5 268-2 258Z" fill="#ffdbe5"/></g>
+          <path d="M-2 258Q-5 268 6 268H334Q345 268 342 258Z" fill="#ffb9cb" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>${[0,1].map(r=>Array.from({length:13},(_,i)=>key(30-r*3+i*(21.6+r*.4),230+r*9,18)).join('')).join('')}<rect x="132" y="249" width="76" height="7" rx="3.5" fill="#ffc3d2"/>
+          <g clip-path="url(#lcd)"><rect x="22" y="16" width="296" height="194" fill="url(#wp)"/>${paper}
+            <rect x="30" y="22" width="280" height="17" rx="8.5" fill="${win}"/>${[0,1,2,3].map(i=>`<path transform="translate(${43+i*15} 31) scale(.62)" d="${PAWP}" fill="${i?ink:hi}" ${i?'opacity=".28"':''}/>`).join('')}<text x="170" y="34.500" font-size="10.500" text-anchor="middle" fill="${ink}" ${F}>arch linux</text><path transform="translate(299 30.500) scale(.6)" d="${HEARTP}" fill="${hi}"/>
+            ${wn(30,46,190,104,t(40,64,'~ $ fetch',hi)+t(40,88,' /\\_/\\ ',hi,12)+t(40,102,'( o.o )',hi,12)+t(40,116,' > ^ < ',hi,12)+t(100,84,'os: Arch Linux')+t(100,98,'wm: Hyprland')+t(100,112,'culori: '+n)+t(100,126,'pisici: 1')+[a,b,hi,ink].map((c,i)=>ci(105+i*15,138,5,c,`stroke="${ink}" stroke-width="1"`)).join(''))}
+            ${wn(30,156,190,46,t(40,173,'~ $ sudo pacman -Syu',hi)+Array.from({length:12},(_,i)=>ci(48+i*14,188,2.6,ink,`class="${first?'crumb':'gone'}" style="--n:${i}"`)).join('')+`<g class="${first?'eat':'full'}"><path d="M-6-4Q0-8 6-4T6 5Q0 8-6 5T-6-4Z" fill="none"/><g transform="translate(0 15.500) scale(.32)">${catHead('open',{hat:false})}</g></g>`)}
+            <g id="pet" transform="translate(264 204) scale(1.02)">${cat(1)}</g></g><rect x="22" y="16" width="296" height="194" rx="11" fill="none" stroke="${INK}" stroke-width="2"/></svg>`)};
+      const turn=(k,m)=>()=>{S.rice[k]=(S.rice[k]+1)%m;save();f(false);if(!Music.on)Music.chime(S.rice[k]+k*2)};
+      f(true);say(T.laptop);found('laptop');btns(['Alte culori',turn(0,RICE.length)],['Alt fundal',turn(1,W.length)])},
     pad(){let soft=true,len=0;const c=canvas(680,760,([a,b],[X,Y])=>{const d=Math.hypot(X-a,Y-b),n=Math.max(1,d/1.6|0);len+=d;g.fillStyle=soft?'rgba(60,60,62,.30)':'rgba(16,16,18,.55)';const r=soft?2.2:8;for(let k=0;k<=n;k++)for(let j=0;j<(soft?4:16);j++){const t=k/n,u=Math.random()*6.28,q=Math.sqrt(Math.random())*r;g.fillRect(a+(X-a)*t+Math.cos(u)*q,b+(Y-b)*t+Math.sin(u)*q,1.5,1.5)}if(len>500)found('pad')});c.className='paper';const g=c.getContext('2d');
       const f=()=>{btns(['2B',()=>{soft=true;f()}],['7B',()=>{soft=false;f()}],['Foaie nouă',()=>{g.clearRect(0,0,680,760)}]);[...$('toybtns').children].slice(0,2).forEach((b,i)=>b.setAttribute('aria-pressed',soft===!i))};say(T.creioane);f();fit(c,680/760)}
   };
-  return{open(k){cur=k;iris();$('toy').dataset.k=k;st.innerHTML='';st.onclick=null;$('toy').hidden=false;document.body.classList.add('locked');PLAY[k]();$('toyback').focus({preventScroll:true})},
+  return{RICE,open(k){cur=k;iris();$('toy').dataset.k=k;st.innerHTML='';st.onclick=null;$('toy').hidden=false;document.body.classList.add('locked');PLAY[k]();$('toyback').focus({preventScroll:true})},
     close(){iris();if(stop)stop();stop=null;cur=null;st.innerHTML='';$('toy').hidden=true;document.body.classList.remove('locked');drawRoom()},get cur(){return cur}}})();
 $('toyback').onclick=()=>Toys.close();
 addEventListener('keydown',e=>{if(e.key==='Escape'&&Toys.cur)Toys.close()});

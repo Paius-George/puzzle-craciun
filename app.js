@@ -6,7 +6,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),blank=l=>l
 const PAINT=L.length,ALL=[...L,{t:'Șevaletul',pts:400,key:'sunt aici',won:'Ți-a ieșit'}];
 // Both orders make a sentence, so both open the gift.
 const ANSWERS=['când|ai|nevoie|sunt aici','sunt aici|când|ai|nevoie'],CODE='XMAS{când_ai_nevoie_sunt_aici}';
-const fresh0=()=>({at:0,h:L.map(blank),painted:false,seen:ALL.map(()=>false),put:[],open:false,intro:false,found:[],figs:[],globed:false,all:false});
+const fresh0=()=>({at:0,h:L.map(blank),painted:false,seen:ALL.map(()=>false),put:[],open:false,intro:false,found:[],figs:[],globed:false,all:false,rice:[0,0]});
 let S=fresh0(),past=[],mode=1,fresh=-1,pop=-1,later;
 const good=d=>d&&ALL[d.at]&&Array.isArray(d.seen)&&d.seen.length===ALL.length&&Array.isArray(d.put)&&Array.isArray(d.found)&&Array.isArray(d.figs)&&d.put.every(i=>ALL[i])&&Array.isArray(d.h)&&d.h.length===L.length&&d.h.every((h,i)=>Array.isArray(h)&&h.length===L[i].h.length&&h.every((r,j)=>Array.isArray(r)&&r.length===L[i].h[j].length&&r.every(v=>Number.isInteger(v)&&v>=0&&v<9)));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};

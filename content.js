@@ -46,7 +46,8 @@ const TEXT={
       lafel:'Suntem la zi. Următoarea se deschide luna viitoare.',
       plin:'Un an întreg pe perete. Mai trebuie un perete.'
     },
-    creioane:'2B pentru linii, 7B pentru umbre.'
+    creioane:'2B pentru linii, 7B pentru umbre.',
+    laptop:'Dacă vrei să te muți pe Arch, mi-ar plăcea foarte mult să ți-l customizez cum vrei tu :3'
   },
   final:'Crăciun fericit. Te iubesc.',
   // Numărul tău fără +, de ex. '40712345678'. Gol = alege ea contactul din WhatsApp.

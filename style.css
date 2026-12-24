@@ -252,15 +252,15 @@ figure svg{display:block;width:100%;height:80px}
 /* ---------- things from the room ---------- */
 #toy{z-index:3;grid-template-rows:minmax(0,1fr) auto auto auto;gap:15px;--t:#ffdbe5;--i:var(--heart);background:var(--t);isolation:isolate}
 #toy::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;opacity:.55;-webkit-mask:var(--i) 0 0/26px 26px space;mask:var(--i) 0 0/26px 26px space}
-#toy[data-k=cat]{--t:#e3dafb;--i:var(--paw)}#toy[data-k=tv]{--t:#e3dafb}#toy[data-k=noodles]{--t:#ffe0c9}#toy[data-k=boxes]{--t:#d6eefc}#toy[data-k=music]{--t:#e9defc}#toy[data-k=bmw]{--t:#d8f4e5;--i:var(--paw)}#toy[data-k=pad]{--t:#fff0c4}#toy[data-k=paint]{--t:#ffe0c9}#toy[data-k=photos]{--t:#ffdbe5}
-#stage{position:relative;display:grid;place-items:center;width:100%;height:100%;overflow:hidden}
+#toy[data-k=cat]{--t:#e3dafb;--i:var(--paw)}#toy[data-k=tv]{--t:#e3dafb}#toy[data-k=noodles]{--t:#ffe0c9}#toy[data-k=boxes]{--t:#d6eefc}#toy[data-k=music]{--t:#e9defc}#toy[data-k=bmw]{--t:#d8f4e5;--i:var(--paw)}#toy[data-k=laptop]{--t:#ffe3ea;--i:var(--paw)}#toy[data-k=pad]{--t:#fff0c4}#toy[data-k=paint]{--t:#ffe0c9}#toy[data-k=photos]{--t:#ffdbe5}
+#stage{position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;width:100%;height:100%;overflow:hidden}
 #stage>svg{width:min(100%,640px);height:100%}
 #toy[data-k=noodles] #stage::before,#toy[data-k=boxes] #stage::before,#toy[data-k=music] #stage::before{content:"";grid-area:1/1;width:min(86vw,54vh,460px);aspect-ratio:1;border-radius:50%;background:#ffffffb8}
 #toy[data-k=noodles] #stage>*,#toy[data-k=boxes] #stage>*,#toy[data-k=music] #stage>*{grid-area:1/1}
 #toy .talk{margin:14px 0 2px}
 #toysay{min-width:min(84vw,340px);max-width:27ch;min-height:2.95em;display:grid;place-items:center}
 #peek2{position:absolute;right:20px;bottom:calc(100% - 5px);width:66px;z-index:1}
-#toy:is([data-k=cat],[data-k=photos],[data-k=boxes],[data-k=tv],[data-k=bmw]) #peek2{display:none}
+#toy:is([data-k=cat],[data-k=photos],[data-k=boxes],[data-k=tv],[data-k=bmw],[data-k=laptop]) #peek2{display:none}
 #toybtns{display:flex;gap:10px;width:min(100%,460px);min-height:54px}
 #toybtns:empty{min-height:0}
 #toybtns>*{flex:1 1 0}
@@ -314,6 +314,14 @@ figure svg{display:block;width:100%;height:80px}
 #cols #gas{flex:1;width:auto;min-height:54px;padding:0 10px;border:0;border-radius:999px;background:var(--red);color:#fff;font-size:15px;box-shadow:0 5px 0 var(--deep);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #cols #gas:active{transform:translateY(4px);box-shadow:0 1px 0 var(--deep)}
 @media(max-width:359px){#cols{gap:12px}#cols button{width:40px;height:40px}#cols #gas{font-size:14px;padding:0 8px}}
+/* laptop */
+.eat{transform:translate(206px,188px);animation:eat 5s linear}
+.full{transform:translate(206px,188px)}
+@keyframes eat{from{transform:translate(38px,188px)}}
+.crumb{opacity:0;animation:crumb calc(var(--n)*.417s + .2s) linear}
+@keyframes crumb{0%,99%{opacity:1}100%{opacity:0}}
+.gone{opacity:0}
+#pet{pointer-events:none}
 .puff{opacity:0}
 .rev .shell{animation:shake .09s linear infinite}
 .rev .puff{animation:puff .5s ease-out infinite}
