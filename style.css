@@ -211,14 +211,14 @@ body.locked{overflow:hidden}
 #page,#cover{position:absolute;inset:0;border-radius:4px 10px 10px 4px}
 #page{background:#fbf8f0;box-shadow:6px 6px 0 #d9d2c1,12px 12px 0 var(--line)}
 #page svg{display:block;width:100%;height:100%;padding:18px}
-#page path{fill:none;stroke:#3a3a3d;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:none;animation:ink .9s ease-out forwards}
+#page .ink{fill:none;stroke:#3a3a3d;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:none;animation:ink .9s ease-out forwards}
 @keyframes ink{to{stroke-dashoffset:0}}
 #cover{background:linear-gradient(90deg,#17181c 0 9%,#26272e 9% 84%,var(--red) 84% 87%,#26272e 87%);transform-origin:0 50%;transition:transform .7s ease-in,opacity .2s .55s}
 #cover::after{content:"Schițe";position:absolute;left:28%;top:30%;padding:8px 18px;background:#fff;color:#23242a;font:600 24px/1.2 Caveat,"Segoe Print",cursive}
 #book.open #cover{transform:rotateY(-105deg);opacity:0;pointer-events:none}
 #book.turn #page{animation:turn .5s ease-out}
 @keyframes turn{from{transform:rotateY(-28deg) skewY(-2deg)}}
-@media(prefers-reduced-motion:reduce){#page path{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){#page .ink{stroke-dashoffset:0}}
 /* garage */
 #garage{display:grid;gap:12px;width:min(100%,640px)}
 #coupe{display:block;width:100%;overflow:hidden}
@@ -310,7 +310,7 @@ h1{font-weight:600}
 #again{color:var(--ink)}
 #page,#cover{border-radius:10px 22px 22px 10px}
 #page{background:#fffdf8;box-shadow:6px 6px 0 #ffc3d0,12px 12px 0 var(--ink)}
-#page path{stroke:#5a4a55;stroke-width:2.6}
+#page .ink{stroke:#5a4a55;stroke-width:2.6}
 #cover{background:linear-gradient(90deg,#8b6fc4 0 9%,#b7a2e6 9% 84%,#ff7f9f 84% 88%,#b7a2e6 88%)}
 #cover::after{font-size:32px;border-radius:12px;color:var(--ink);background:#fff}
 /* toys */
@@ -336,3 +336,6 @@ h1{font-weight:600}
 #cols #gas{font-size:15px;padding:0 10px}
 #key b{margin-left:8px}
 #scene.art>svg,.over{overflow:hidden}
+/* the business cat */
+.biz{transform-origin:0 0;animation:step .6s 1.5s cubic-bezier(.2,1.6,.5,1) backwards}
+@keyframes step{from{transform:translateY(30px) scale(.2);opacity:0}}
